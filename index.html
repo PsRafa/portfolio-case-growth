@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Growth & Marketing — Case NÓ Móveis</title>
+<meta name="description" content="Da fundação técnica ao resultado: case de growth marketing para uma marca iniciante de móveis compactos." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F0E6;
+    --bg-alt: #EFE4D2;
+    --card: #FFFDF9;
+    --ink: #2A241F;
+    --ink-soft: #756A5C;
+    --line: #E0D3BC;
+    --terracotta: #C15C3C;
+    --terracotta-soft: #F0D3C3;
+    --olive: #66754A;
+    --olive-soft: #DEE6CE;
+    --coral: #FF6B52;
+    --graphite: #2A241F;
+    --shadow-card: 0 14px 34px rgba(42,36,31,.10);
+    --shadow-soft: 0 26px 70px rgba(42,36,31,.16);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Manrope',-apple-system,sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ font-family:'Fraunces',serif; font-weight:600; letter-spacing:-.01em; color:var(--graphite); }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--coral); color:#fff; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  section{ padding:130px 0; position:relative; }
+  @media (max-width:768px){ section{ padding:84px 0; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-size:12.5px; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); margin-bottom:20px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:2px; background:var(--terracotta); border-radius:2px; }
+  .eyebrow.on-dark{ color:var(--coral); }
+  .eyebrow.on-dark::before{ background:var(--coral); }
+
+  .section-title{ font-size:clamp(30px,4.2vw,48px); line-height:1.16; margin-bottom:18px; }
+  .section-sub{ font-size:16.5px; color:var(--ink-soft); max-width:640px; line-height:1.75; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:100px;
+    font-weight:700; font-size:14.5px; border:1.5px solid transparent; cursor:pointer; transition:.25s ease;
+    white-space:nowrap; font-family:'Manrope',sans-serif;
+  }
+  .btn-primary{ background:var(--graphite); color:#fff; }
+  .btn-primary:hover{ background:var(--terracotta); transform:translateY(-2px); }
+  .btn-coral{ background:var(--coral); color:#fff; }
+  .btn-coral:hover{ background:#E65A42; transform:translateY(-2px); }
+  .btn-outline{ background:transparent; border-color:var(--ink); color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:#fff; }
+  .btn-outline-light{ background:transparent; border-color:rgba(255,255,255,.4); color:#fff; }
+  .btn-outline-light:hover{ background:rgba(255,255,255,.12); }
+
+  /* ============================== HEADER ============================== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(246,240,230,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{ max-width:1180px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .brand-mark{ font-family:'Fraunces',serif; font-weight:600; font-size:15.5px; }
+  .brand-mark span{ color:var(--terracotta); }
+  .header-btn{ padding:10px 20px; font-size:13px; }
+  @media (max-width:600px){ .header-btn span.full{ display:none; } }
+
+  /* ============================== REVEAL ============================== */
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .stagger > *{ transition-delay:calc(var(--i,0) * 110ms); }
+
+  /* ============================== HERO ============================== */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding-top:120px; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:-10%; z-index:-2;
+    background:
+      radial-gradient(circle at 12% 15%, var(--terracotta-soft), transparent 42%),
+      radial-gradient(circle at 90% 80%, var(--olive-soft), transparent 45%);
+    opacity:.8;
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; width:100%; }
+  @media (max-width:940px){ .hero-grid{ grid-template-columns:1fr; gap:52px; } }
+
+  .hero h1{ font-size:clamp(36px,5.4vw,64px); line-height:1.08; }
+  .hero h1 .hl{ color:var(--terracotta); font-style:italic; }
+  .hero p.lead{ margin-top:24px; font-size:clamp(16px,1.6vw,18.5px); color:var(--ink-soft); max-width:520px; line-height:1.75; }
+  .hero-actions{ margin-top:38px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* Funil animado no hero */
+  .funnel-card{
+    background:var(--card); border:1px solid var(--line); border-radius:28px; padding:30px 26px;
+    box-shadow:var(--shadow-soft);
+  }
+  .funnel-card .fc-label{ font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:22px; }
+  .funnel-row{ margin-bottom:18px; }
+  .funnel-row:last-child{ margin-bottom:0; }
+  .funnel-row .fr-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .funnel-row .fr-name{ font-size:13px; font-weight:700; color:var(--ink); }
+  .funnel-row .fr-num{ font-family:'Fraunces',serif; font-size:19px; font-weight:600; color:var(--terracotta); }
+  .funnel-track{ height:14px; border-radius:100px; background:var(--bg-alt); overflow:hidden; }
+  .funnel-fill{ height:100%; border-radius:100px; width:0%; transition:width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .funnel-fill.f1{ background:var(--olive); }
+  .funnel-fill.f2{ background:var(--terracotta); }
+  .funnel-fill.f3{ background:var(--coral); }
+
+  /* ============================== A MARCA ============================== */
+  .brand-section{ background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .brand-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; margin-top:50px; }
+  @media (max-width:900px){ .brand-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  .product-mock{
+    background:linear-gradient(160deg, var(--bg-alt), var(--bg)); border-radius:28px; padding:50px 30px;
+    display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-card);
+  }
+  .product-mock svg{ width:100%; max-width:280px; height:auto; }
+
+  .diff-list{ display:flex; flex-direction:column; gap:20px; }
+  .diff-item{ display:flex; gap:16px; align-items:flex-start; }
+  .diff-icon{
+    flex:none; width:44px; height:44px; border-radius:14px; background:var(--olive-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .diff-icon svg{ width:20px; height:20px; }
+  .diff-item h4{ font-size:16px; font-weight:700; margin-bottom:4px; }
+  .diff-item p{ font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+
+  .fact-strip{ display:flex; gap:28px; flex-wrap:wrap; margin-top:36px; padding-top:28px; border-top:1px dashed var(--line); }
+  .fact-strip .f{ }
+  .fact-strip .f .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); font-weight:700; }
+  .fact-strip .f .v{ font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin-top:4px; }
+
+  /* ============================== JORNADA ============================== */
+  .journey-section{ }
+  .journey-track{ margin-top:64px; display:flex; flex-direction:column; gap:0; }
+  .j-station{
+    display:grid; grid-template-columns:64px 1fr; gap:28px; padding-bottom:56px; position:relative;
+  }
+  .j-station:last-child{ padding-bottom:0; }
+  .j-station::before{
+    content:''; position:absolute; left:31px; top:64px; bottom:0; width:2px;
+    background:repeating-linear-gradient(var(--line) 0 6px, transparent 6px 12px);
+  }
+  .j-station:last-child::before{ display:none; }
+  .j-num{
+    width:64px; height:64px; border-radius:50%; background:var(--card); border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; position:relative; z-index:2; flex:none;
+  }
+  .j-num svg{ width:26px; height:26px; }
+  .j-body{ padding-top:8px; }
+  .j-tag{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--terracotta); margin-bottom:6px; }
+  .j-body h3{ font-size:24px; margin-bottom:10px; }
+  .j-body p{ font-size:14.5px; color:var(--ink-soft); max-width:600px; line-height:1.7; margin-bottom:20px; }
+
+  .j-visual{ margin-top:6px; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .mini-tag{ background:var(--bg-alt); border:1px solid var(--line); border-radius:100px; padding:7px 14px; font-size:12px; font-weight:700; color:var(--ink); }
+
+  .persona-card{
+    display:inline-flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; padding:14px 20px; box-shadow:var(--shadow-card);
+  }
+  .persona-avatar{ width:46px; height:46px; border-radius:50%; background:var(--terracotta-soft); display:flex; align-items:center; justify-content:center; flex:none; }
+  .persona-avatar svg{ width:22px; height:22px; }
+  .persona-card .pt{ font-size:13px; font-weight:700; }
+  .persona-card .ps{ font-size:11.5px; color:var(--ink-soft); }
+
+  .creative-mini-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .creative-mini{ width:96px; height:96px; border-radius:16px; display:flex; align-items:center; justify-content:center; flex:none; box-shadow:var(--shadow-card); }
+  .creative-mini svg{ width:34px; height:34px; }
+
+  .ab-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .ab-card{
+    flex:1; min-width:160px; background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px;
+    position:relative;
+  }
+  .ab-card.winner{ border-color:var(--olive); }
+  .ab-card .ab-label{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; }
+  .ab-bar{ height:10px; border-radius:100px; background:var(--bg-alt); overflow:hidden; margin-bottom:8px; }
+  .ab-bar span{ display:block; height:100%; border-radius:100px; background:var(--ink-soft); }
+  .ab-card.winner .ab-bar span{ background:var(--olive); }
+  .ab-metric{ font-family:'Fraunces',serif; font-size:20px; font-weight:600; }
+  .ab-crown{
+    position:absolute; top:-11px; right:14px; background:var(--olive); color:#fff; font-size:10px; font-weight:800;
+    padding:4px 10px; border-radius:100px; letter-spacing:.05em; text-transform:uppercase;
+  }
+
+  .dash-mini{
+    background:var(--graphite); border-radius:18px; padding:20px; display:flex; gap:18px; align-items:flex-end;
+    box-shadow:var(--shadow-card);
+  }
+  .dash-mini .bar{ width:16px; border-radius:6px 6px 0 0; background:linear-gradient(180deg, var(--coral), var(--terracotta)); }
+  .dash-mini .stat{ color:#fff; }
+  .dash-mini .stat .n{ font-family:'Fraunces',serif; font-size:22px; font-weight:600; }
+  .dash-mini .stat .l{ font-size:10.5px; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.08em; }
+
+  /* ============================== PAINEL DE RESULTADOS ============================== */
+  .results-section{ background:var(--graphite); color:#fff; }
+  .results-section .section-sub{ color:rgba(255,255,255,.62); }
+  .metric-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:50px; }
+  @media (max-width:900px){ .metric-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .metric-grid{ grid-template-columns:1fr; } }
+  .metric-card{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:22px; padding:26px 22px;
+    transition:transform .3s ease, background .3s ease;
+  }
+  .metric-card:hover{ transform:translateY(-6px); background:rgba(255,255,255,.08); }
+  .metric-card .m-num{ font-family:'Fraunces',serif; font-size:clamp(30px,3.4vw,40px); font-weight:600; color:var(--coral); line-height:1; }
+  .metric-card .m-label{ font-size:12.5px; color:rgba(255,255,255,.62); margin-top:12px; font-weight:600; }
+  .metric-note{ font-size:11px; color:rgba(255,255,255,.35); margin-top:36px; text-align:center; }
+
+  .chart-card{
+    margin-top:26px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:24px;
+    padding:34px 30px;
+  }
+  .chart-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+  .chart-head h4{ color:#fff; font-size:18px; }
+  .chart-head .legend{ display:flex; gap:16px; font-size:11.5px; color:rgba(255,255,255,.55); }
+  .chart-head .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .chart-head .legend i{ width:10px; height:10px; border-radius:3px; background:var(--coral); display:inline-block; }
+  .chart-svg{ width:100%; height:auto; }
+  .chart-markers{ display:flex; justify-content:space-between; margin-top:14px; }
+  .chart-markers .cm{ font-size:10.5px; color:rgba(255,255,255,.45); text-align:center; flex:1; }
+  .chart-markers .cm b{ display:block; color:rgba(255,255,255,.85); font-size:11px; margin-bottom:2px; }
+
+  /* ============================== CRIATIVOS ============================== */
+  .creatives-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:50px; }
+  @media (max-width:900px){ .creatives-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .creatives-grid{ grid-template-columns:1fr; } }
+  .creative-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow-card);
+    transition:transform .3s ease;
+  }
+  .creative-card:hover{ transform:translateY(-6px); }
+  .creative-visual{
+    aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;
+    padding:20px; text-align:center;
+  }
+  .creative-visual .cv-icon{ margin-bottom:12px; }
+  .creative-visual .cv-icon svg{ width:34px; height:34px; }
+  .creative-visual h5{ font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:#fff; line-height:1.3; position:relative; z-index:2; }
+  .creative-visual .plat{
+    position:absolute; top:12px; right:12px; font-size:9px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    background:rgba(255,255,255,.18); color:#fff; padding:4px 9px; border-radius:100px;
+  }
+  .cv-1{ background:linear-gradient(150deg, var(--terracotta), #8f3f26); }
+  .cv-2{ background:linear-gradient(150deg, var(--olive), #414d2c); }
+  .cv-3{ background:linear-gradient(150deg, var(--graphite), #1a1611); }
+  .cv-4{ background:linear-gradient(150deg, var(--coral), #c94631); }
+  .cv-5{ background:linear-gradient(150deg, #7a6a52, #4c4132); }
+  .creative-foot{ padding:16px 18px; }
+  .creative-foot .h-label{ font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; }
+  .creative-foot .h-text{ font-size:13px; font-weight:700; }
+
+  /* ============================== COMO TRABALHAMOS ============================== */
+  .partner-section{ background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .partner-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-top:20px; }
+  @media (max-width:900px){ .partner-grid{ grid-template-columns:1fr; gap:36px; } }
+  .partner-grid p{ font-size:16px; color:var(--ink-soft); line-height:1.85; }
+  .partner-grid p + p{ margin-top:18px; }
+  .cadence-loop{ display:flex; flex-direction:column; gap:0; }
+  .cl-step{ display:flex; align-items:center; gap:16px; padding:14px 0; border-bottom:1px dashed var(--line); }
+  .cl-step:last-child{ border-bottom:none; }
+  .cl-dot{ width:10px; height:10px; border-radius:50%; background:var(--terracotta); flex:none; }
+  .cl-step span{ font-size:14.5px; font-weight:700; }
+  .cl-arrow{ margin-left:auto; color:var(--ink-soft); font-size:13px; }
+
+  /* ============================== CTA FINAL ============================== */
+  .final-cta{ text-align:center; background:linear-gradient(180deg, var(--bg), var(--bg-alt)); }
+  .final-cta h2{ max-width:760px; margin:0 auto 20px; }
+  .final-cta p{ max-width:520px; margin:0 auto 36px; color:var(--ink-soft); font-size:16.5px; }
+
+  /* ============================== FOOTER ============================== */
+  footer{ padding:52px 0; border-top:1px solid var(--line); background:var(--card); }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-links{ display:flex; gap:22px; font-size:13px; color:var(--ink-soft); flex-wrap:wrap; }
+  .footer-links a:hover{ color:var(--terracotta); }
+  .footer-copy{ font-size:12px; color:#B3A891; margin-top:22px; }
+
+  /* ============================== WHATSAPP FLUTUANTE ============================== */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:200; width:60px; height:60px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 28px rgba(37,211,102,.42);
+  }
+  .wa-float svg{ width:29px; height:29px; }
+  .wa-float::before{
+    content:''; position:absolute; inset:0; border-radius:50%; background:#25D366; z-index:-1;
+    animation:wa-pulse 2.4s ease-out infinite;
+  }
+  @keyframes wa-pulse{ 0%{ transform:scale(1); opacity:.55; } 100%{ transform:scale(1.9); opacity:0; } }
+</style>
+</head>
+<body>
+
+  <!-- ============================== HEADER ============================== -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-mark">Seu Nome <span>—</span> Growth &amp; Marketing para Marcas Iniciantes</div>
+      <a class="btn btn-primary header-btn" href="#contato" id="waHeader">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.55-3.71 8.25-8.26 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.71-8.25 8.24-8.25M8.53 6.9c-.17 0-.45.06-.68.32-.23.25-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.8 2.87 4.43 3.9 2.19.87 2.64.7 3.11.65.47-.04 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.06-.1-.23-.17-.48-.3-.25-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.25-.66.83-.81 1-.15.17-.3.19-.55.06-.25-.13-1.07-.4-2.04-1.27-.75-.68-1.26-1.51-1.41-1.76-.15-.25-.02-.39.11-.51.11-.11.25-.3.37-.44.12-.15.16-.25.24-.42.08-.17.04-.31-.02-.44-.06-.13-.58-1.44-.81-1.96-.2-.48-.42-.46-.58-.47l-.5-.01Z"/></svg>
+        <span class="full">Fale Comigo</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal">Case de growth marketing</div>
+          <h1 class="reveal">De <span class="hl">R$200 de orçamento</span> a uma marca que vende sozinha</h1>
+          <p class="lead reveal">Estratégia, criativo e dados trabalhando juntos — do primeiro clique à primeira venda. Um case de como se constrói crescimento de verdade, começando do zero.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-coral" href="#contato">Quero crescer assim</a>
+            <a class="btn btn-outline" href="#jornada">Ver a jornada completa</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="funnel-card">
+            <div class="fc-label">Funil da campanha — 90 dias</div>
+            <div class="funnel-row">
+              <div class="fr-top"><span class="fr-name">Alcance qualificado</span><span class="fr-num" data-count="180" data-suffix="k">0</span></div>
+              <div class="funnel-track"><div class="funnel-fill f1" data-width="100"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="fr-top"><span class="fr-name">Cliques no site</span><span class="fr-num" data-count="12.4" data-suffix="k">0</span></div>
+              <div class="funnel-track"><div class="funnel-fill f2" data-width="62"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="fr-top"><span class="fr-name">Vendas geradas</span><span class="fr-num" data-count="284" data-suffix="">0</span></div>
+              <div class="funnel-track"><div class="funnel-fill f3" data-width="28"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== A MARCA ============================== -->
+  <section class="brand-section" id="marca">
+    <div class="wrap">
+      <div class="eyebrow reveal">O case</div>
+      <h2 class="section-title reveal">NÓ Móveis — móveis que se encaixam, sem parafuso e sem espaço sobrando</h2>
+      <p class="section-sub reveal">Marca fictícia criada para este case: mobiliário compacto e encaixável, pensado para apartamentos pequenos, com design autoral e montagem sem ferramentas.</p>
+
+      <div class="brand-grid">
+        <div class="reveal product-mock">
+          <svg viewBox="0 0 240 260" fill="none">
+            <rect x="30" y="170" width="180" height="60" rx="10" fill="#C15C3C"/>
+            <rect x="50" y="110" width="140" height="60" rx="10" fill="#66754A"/>
+            <rect x="70" y="50" width="100" height="60" rx="10" fill="#2A241F"/>
+            <rect x="30" y="165" width="180" height="10" rx="5" fill="#8f3f26"/>
+            <rect x="50" y="105" width="140" height="10" rx="5" fill="#414d2c"/>
+            <circle cx="120" cy="140" r="5" fill="#F6F0E6"/>
+            <circle cx="120" cy="80" r="5" fill="#F6F0E6"/>
+          </svg>
+        </div>
+        <div class="reveal">
+          <div class="diff-list">
+            <div class="diff-item">
+              <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#66754A" stroke-width="2"><path d="M14 3l7 7-4 4-7-7 4-4Z"/><path d="M3 21l4-1 8-8-3-3-8 8-1 4Z"/></svg></div>
+              <div><h4>Montagem sem ferramentas</h4><p>Peças encaixáveis, prontas em minutos — sem parafuso, sem chave de fenda.</p></div>
+            </div>
+            <div class="diff-item">
+              <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#66754A" stroke-width="2"><path d="M3 3l7 7"/><circle cx="17" cy="17" r="4"/><path d="M13 13l1.5 1.5"/></svg></div>
+              <div><h4>Design autoral</h4><p>Peças assinadas, pensadas para durar e destoar do móvel genérico de catálogo.</p></div>
+            </div>
+            <div class="diff-item">
+              <div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#66754A" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+              <div><h4>Otimização de espaço</h4><p>Módulos que se combinam de formas diferentes — o mesmo móvel se adapta ao apartamento.</p></div>
+            </div>
+          </div>
+          <div class="fact-strip">
+            <div class="f"><div class="k">Público</div><div class="v">25–40 anos</div></div>
+            <div class="f"><div class="k">Ticket médio</div><div class="v">R$ 1.000</div></div>
+            <div class="f"><div class="k">Canais</div><div class="v">Instagram, Pinterest, site próprio</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== JORNADA DE CRESCIMENTO ============================== -->
+  <section class="journey-section" id="jornada">
+    <div class="wrap">
+      <div class="eyebrow reveal">O processo</div>
+      <h2 class="section-title reveal">A jornada de crescimento</h2>
+      <p class="section-sub reveal">Cinco estações, sempre nessa ordem — cada uma constrói a base pra próxima funcionar de verdade.</p>
+
+      <div class="journey-track">
+        <div class="j-station reveal">
+          <div class="j-num"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div class="j-body">
+            <div class="j-tag">Estação 01</div>
+            <h3>Fundação</h3>
+            <p>Antes de qualquer campanha, o alicerce técnico: Pixel, API de Conversões, GA4 e UTMs configurados corretamente — sem isso, todo o resto é decisão no escuro.</p>
+            <div class="j-visual tag-row">
+              <span class="mini-tag">Meta Pixel</span>
+              <span class="mini-tag">API de Conversões</span>
+              <span class="mini-tag">GA4</span>
+              <span class="mini-tag">UTMs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-station reveal">
+          <div class="j-num"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5" fill="#C15C3C" stroke="none"/></svg></div>
+          <div class="j-body">
+            <div class="j-tag">Estação 02</div>
+            <h3>Direção</h3>
+            <p>Quem é o público certo e onde ele está. Para a NÓ, isso significou concentrar esforço em Instagram (aquisição) e Pinterest (descoberta e inspiração de decoração).</p>
+            <div class="j-visual">
+              <div class="persona-card">
+                <div class="persona-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></div>
+                <div><div class="pt">Mora sozinho(a) ou em casal, 25–40 anos</div><div class="ps">Apto pequeno · valoriza design · decide por Instagram/Pinterest</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-station reveal">
+          <div class="j-num"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-4-4 3-3-2-6 5"/></svg></div>
+          <div class="j-body">
+            <div class="j-tag">Estação 03</div>
+            <h3>Criativo</h3>
+            <p>Direção de conteúdo orientada por performance, não por achismo — cada linha criativa testando uma hipótese diferente sobre o que faz a pessoa parar de rolar o feed.</p>
+            <div class="j-visual creative-mini-row">
+              <div class="creative-mini cv-1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+              <div class="creative-mini cv-2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l18-18M3 3l18 18"/></svg></div>
+              <div class="creative-mini cv-3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3l7 7-4 4-7-7 4-4Z"/><path d="M3 21l4-1 8-8-3-3-8 8-1 4Z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-station reveal">
+          <div class="j-num"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><path d="M8 3v18M16 3v18M4 8h4M16 8h4M4 16h4M16 16h4"/></svg></div>
+          <div class="j-body">
+            <div class="j-tag">Estação 04</div>
+            <h3>Teste</h3>
+            <p>Toda hipótese vira teste real — público contra público, criativo contra criativo. A gente não escolhe o vencedor, os dados escolhem.</p>
+            <div class="j-visual ab-row">
+              <div class="ab-card">
+                <div class="ab-label">Variação A — Economia de espaço</div>
+                <div class="ab-bar"><span style="width:58%;"></span></div>
+                <div class="ab-metric">CTR 1.4%</div>
+              </div>
+              <div class="ab-card winner">
+                <div class="ab-crown">Vencedor</div>
+                <div class="ab-label">Variação B — Design/estética</div>
+                <div class="ab-bar"><span style="width:100%;"></span></div>
+                <div class="ab-metric">CTR 2.6%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="j-station reveal">
+          <div class="j-num"><svg viewBox="0 0 24 24" fill="none" stroke="#C15C3C" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 6h6v6"/></svg></div>
+          <div class="j-body">
+            <div class="j-tag">Estação 05</div>
+            <h3>Resultado</h3>
+            <p>Relatório claro, sem jargão, e otimização contínua de ROAS e CPA — o trabalho não termina quando a campanha vai ao ar, é aí que ele começa de verdade.</p>
+            <div class="j-visual">
+              <div class="dash-mini">
+                <div class="bar" style="height:30px;"></div>
+                <div class="bar" style="height:48px;"></div>
+                <div class="bar" style="height:40px;"></div>
+                <div class="bar" style="height:68px;"></div>
+                <div class="bar" style="height:86px;"></div>
+                <div class="stat"><div class="n">4.8x</div><div class="l">ROAS médio</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PAINEL DE RESULTADOS ============================== -->
+  <section class="results-section" id="resultados">
+    <div class="wrap">
+      <div class="eyebrow on-dark reveal">O que os números mostram</div>
+      <h2 class="section-title reveal" style="color:#fff;">Painel de resultados</h2>
+      <p class="section-sub reveal">Projeção ilustrativa baseada em boas práticas de mercado para uma marca nesse estágio e orçamento.</p>
+
+      <div class="metric-grid stagger">
+        <div class="metric-card reveal" style="--i:0;">
+          <div class="m-num"><span data-count="42" data-prefix="-" data-suffix="%">0%</span></div>
+          <div class="m-label">Redução de CAC em 90 dias</div>
+        </div>
+        <div class="metric-card reveal" style="--i:1;">
+          <div class="m-num"><span data-count="4.8" data-suffix="x">0x</span></div>
+          <div class="m-label">ROAS médio das campanhas</div>
+        </div>
+        <div class="metric-card reveal" style="--i:2;">
+          <div class="m-num"><span data-count="2.3" data-suffix="%">0%</span></div>
+          <div class="m-label">Taxa de conversão do site</div>
+        </div>
+        <div class="metric-card reveal" style="--i:3;">
+          <div class="m-num"><span data-count="180" data-suffix="k">0k</span></div>
+          <div class="m-label">Alcance qualificado gerado</div>
+        </div>
+      </div>
+
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h4>Evolução de vendas — 3 meses</h4>
+          <div class="legend"><span><i></i>Vendas mensais</span></div>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 600 200" fill="none" preserveAspectRatio="none">
+          <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,.08)"/>
+          <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,.08)"/>
+          <line x1="0" y1="150" x2="600" y2="150" stroke="rgba(255,255,255,.08)"/>
+          <path d="M0,175 C60,170 100,160 150,150 C210,138 240,120 300,105 C360,90 390,60 450,45 C510,30 550,15 600,10"
+            stroke="#FF6B52" stroke-width="3.5" fill="none" stroke-linecap="round" class="chart-line"/>
+          <path d="M0,175 C60,170 100,160 150,150 C210,138 240,120 300,105 C360,90 390,60 450,45 C510,30 550,15 600,10 L600,200 L0,200 Z"
+            fill="url(#gradFill)" opacity=".25"/>
+          <defs>
+            <linearGradient id="gradFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF6B52"/>
+              <stop offset="100%" stop-color="#FF6B52" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r="5" fill="#F6F0E6"/>
+          <circle cx="300" cy="105" r="5" fill="#F6F0E6"/>
+          <circle cx="450" cy="45" r="5" fill="#F6F0E6"/>
+        </svg>
+        <div class="chart-markers">
+          <div class="cm"><b>Mês 1</b>Setup + primeiros testes</div>
+          <div class="cm"><b>Mês 2</b>Troca de criativo vencedor</div>
+          <div class="cm"><b>Mês 3</b>Ajuste fino de público</div>
+        </div>
+      </div>
+      <div class="metric-note">Números ilustrativos — projeção baseada em boas práticas de mercado, não resultado garantido.</div>
+    </div>
+  </section>
+
+  <!-- ============================== CRIATIVOS ============================== -->
+  <section id="criativos">
+    <div class="wrap">
+      <div class="eyebrow reveal">Testes reais de hipótese</div>
+      <h2 class="section-title reveal">Criativos que testamos</h2>
+      <p class="section-sub reveal">Cada peça testando uma ideia diferente sobre o que faz alguém parar de rolar o feed e clicar.</p>
+
+      <div class="creatives-grid">
+        <div class="creative-card reveal">
+          <div class="creative-visual cv-1">
+            <div class="plat">Instagram</div>
+            <div class="cv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+            <h5>Cabe no seu<br>apartamento</h5>
+          </div>
+          <div class="creative-foot"><div class="h-label">Hipótese testada</div><div class="h-text">Foco em economia de espaço</div></div>
+        </div>
+        <div class="creative-card reveal">
+          <div class="creative-visual cv-2">
+            <div class="plat">Pinterest</div>
+            <div class="cv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h5>Design que<br>não envelhece</h5>
+          </div>
+          <div class="creative-foot"><div class="h-label">Hipótese testada</div><div class="h-text">Foco em design/estética</div></div>
+        </div>
+        <div class="creative-card reveal">
+          <div class="creative-visual cv-3">
+            <div class="plat">Instagram</div>
+            <div class="cv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3l7 7-4 4-7-7 4-4Z"/><path d="M3 21l4-1 8-8-3-3-8 8-1 4Z"/></svg></div>
+            <h5>Montado em<br>5 minutos, sem furo</h5>
+          </div>
+          <div class="creative-foot"><div class="h-label">Hipótese testada</div><div class="h-text">Foco em praticidade de montagem</div></div>
+        </div>
+        <div class="creative-card reveal">
+          <div class="creative-visual cv-4">
+            <div class="plat">Instagram</div>
+            <div class="cv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 8.5c0 5-8 11-8 11s-8-6-8-11a8 5.5 0 0 1 16 0Z"/><circle cx="12" cy="8.5" r="2.3"/></svg></div>
+            <h5>+300 clientes já<br>montaram o deles</h5>
+          </div>
+          <div class="creative-foot"><div class="h-label">Hipótese testada</div><div class="h-text">Prova social</div></div>
+        </div>
+        <div class="creative-card reveal">
+          <div class="creative-visual cv-5">
+            <div class="plat">Pinterest</div>
+            <div class="cv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h5>Frete grátis essa<br>semana</h5>
+          </div>
+          <div class="creative-foot"><div class="h-label">Hipótese testada</div><div class="h-text">Oferta com urgência</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COMO TRABALHAMOS ============================== -->
+  <section class="partner-section">
+    <div class="wrap">
+      <div class="eyebrow reveal">O dia a dia da parceria</div>
+      <h2 class="section-title reveal">Como trabalhamos juntos</h2>
+
+      <div class="partner-grid">
+        <div class="reveal">
+          <p>Não entrego uma campanha e desapareço. O trabalho é um ciclo contínuo: configuro, testo, otimizo, mostro o que aconteceu — e recomeço, sempre com um pouco mais de clareza sobre o que funciona pra sua marca.</p>
+          <p>Comunicação constante, sem jargão técnico que não significa nada pra quem está do outro lado. Você entende exatamente onde o dinheiro está indo e por quê.</p>
+          <p>O objetivo não é "rodar anúncio" — é construir, junto com você, uma máquina de crescimento que continua funcionando mesmo depois que a parceria terminar.</p>
+        </div>
+        <div class="reveal">
+          <div class="cadence-loop">
+            <div class="cl-step"><div class="cl-dot"></div><span>Setup técnico e planejamento</span><div class="cl-arrow">semana 1</div></div>
+            <div class="cl-step"><div class="cl-dot"></div><span>Testes de público e criativo</span><div class="cl-arrow">semanas 2–4</div></div>
+            <div class="cl-step"><div class="cl-dot"></div><span>Otimização contínua</span><div class="cl-arrow">contínuo</div></div>
+            <div class="cl-step"><div class="cl-dot"></div><span>Relatório claro, sem jargão</span><div class="cl-arrow">quinzenal</div></div>
+            <div class="cl-step"><div class="cl-dot"></div><span>Repete o ciclo, com mais dados</span><div class="cl-arrow">sempre</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CTA FINAL ============================== -->
+  <section class="final-cta" id="contato">
+    <div class="wrap">
+      <div class="eyebrow reveal" style="justify-content:center;">Bora começar</div>
+      <h2 class="section-title reveal" style="text-align:center;">O próximo capítulo da sua marca pode começar aqui</h2>
+      <p class="reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Sem enrolação, sem prometer milagre — só estratégia, criativo e dados trabalhando juntos, do jeito que uma marca iniciante precisa pra crescer de verdade.</p>
+      <div style="display:flex; justify-content:center;" class="reveal">
+        <a class="btn btn-coral" href="https://wa.me/5500000000000" target="_blank" rel="noopener" style="padding:18px 34px; font-size:15.5px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.55-3.71 8.25-8.26 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.71-8.25 8.24-8.25M8.53 6.9c-.17 0-.45.06-.68.32-.23.25-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.8 2.87 4.43 3.9 2.19.87 2.64.7 3.11.65.47-.04 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.06-.1-.23-.17-.48-.3-.25-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.25-.66.83-.81 1-.15.17-.3.19-.55.06-.25-.13-1.07-.4-2.04-1.27-.75-.68-1.26-1.51-1.41-1.76-.15-.25-.02-.39.11-.51.11-.11.25-.3.37-.44.12-.15.16-.25.24-.42.08-.17.04-.31-.02-.44-.06-.13-.58-1.44-.81-1.96-.2-.48-.42-.46-.58-.47l-.5-.01Z"/></svg>
+          Vamos conversar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="brand-mark">Seu Nome <span>—</span> Growth &amp; Marketing</div>
+        <div class="footer-links">
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:contato@seudominio.com">contato@seudominio.com</a>
+        </div>
+      </div>
+      <div class="footer-copy">Case fictício criado para fins de portfólio — NÓ Móveis não é uma empresa real; números ilustrativos.</div>
+    </div>
+  </footer>
+
+  <!-- ============================== WHATSAPP FLUTUANTE ============================== -->
+  <a class="wa-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.21 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.55-3.71 8.25-8.26 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.71-8.25 8.24-8.25M8.53 6.9c-.17 0-.45.06-.68.32-.23.25-.9.88-.9 2.14s.92 2.48 1.05 2.65c.13.17 1.8 2.87 4.43 3.9 2.19.87 2.64.7 3.11.65.47-.04 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.06-.1-.23-.17-.48-.3-.25-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.25-.66.83-.81 1-.15.17-.3.19-.55.06-.25-.13-1.07-.4-2.04-1.27-.75-.68-1.26-1.51-1.41-1.76-.15-.25-.02-.39.11-.51.11-.11.25-.3.37-.44.12-.15.16-.25.24-.42.08-.17.04-.31-.02-.44-.06-.13-.58-1.44-.81-1.96-.2-.48-.42-.46-.58-.47l-.5-.01Z"/></svg>
+  </a>
+
+<script>
+  // ---------- Scroll reveal ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ---------- Contadores animados ----------
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const isDecimal = String(el.dataset.count).includes('.');
+    const duration = 1500;
+    const start = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = prefix + (isDecimal ? current.toFixed(1) : Math.round(current).toLocaleString('pt-BR')) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        countObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // ---------- Funil animado (largura das barras) ----------
+  const funnelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.funnel-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        funnelObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.funnel-card').forEach(el => funnelObserver.observe(el));
+
+  document.getElementById('waHeader')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
